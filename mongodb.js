@@ -26,7 +26,7 @@ app.set('views', './views');
 // Replace the string below with your MongoDB Atlas connection string.
 // Atlas > Clusters > Connect > Drivers > Copy the connection string
 // It looks like: mongodb+srv://<username>:<password>@cluster0.xxxxx.mongodb.net/mini-challenge-2
-const MONGO_URI = 'mongodb+srv://playofgamer11_db_user:yabeXdhXoPZednAv@machine-project-2.yvociv5.mongodb.net/mini-challenge-2?appName=Machine-Project-2';
+const MONGO_URI = 'mongodb://playofgamer11_db_user:yabeXdhXoPZednAv@ac-vgmgrnr-shard-00-00.yvociv5.mongodb.net:27017,ac-vgmgrnr-shard-00-01.yvociv5.mongodb.net:27017,ac-vgmgrnr-shard-00-02.yvociv5.mongodb.net:27017/?ssl=true&replicaSet=atlas-7lqni9-shard-0&authSource=admin&appName=Machine-Project-2';
 
 mongoose.connect(MONGO_URI)
   .then(() => console.log('Connected to MongoDB Atlas'))
