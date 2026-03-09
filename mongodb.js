@@ -62,9 +62,10 @@ app.get('/seed', async (req, res) => {
 // 2. Use User.findOne() to find the user by username
 // 3. Render the 'partials/edit-profile' view and pass the user object
 //
-// app.get('/edit-profile/:username', async (req, res) => {
-//   // your code here
-// });
+app.get('/edit-profile/:username', async (req, res) => {
+  const user = await User.findOne({ username: req.params.username });
+  res.render('partials/edit-profile', { user: user });
+});
 
 
 // -------------------------------------------------------
@@ -75,9 +76,14 @@ app.get('/seed', async (req, res) => {
 // 2. Use User.findOneAndUpdate() to update the user document
 // 3. Redirect back to the edit profile page after saving
 //
-// app.post('/edit-profile/:username', async (req, res) => {
-//   // your code here
-// });
+app.post('/edit-profile/:username', async (req, res) => {
+  await User.findOneAndUpdate(
+    { username: req.params.username },
+    req.body,
+    { new: true }
+  );
+  res.redirect('/edit-profile/' + req.params.username);
+});
 
 
 // -------------------------------------------------------
